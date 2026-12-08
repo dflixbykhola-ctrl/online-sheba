@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Online Sheba</title>
+<style>
+:root{--brand:#4f46e5;--ink:#172033;--muted:#687386;--bg:#f4f6fb;--line:#e3e8f1}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:system-ui,"Noto Sans Bengali",sans-serif;color:var(--ink)}
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0}.nav{max-width:1050px;margin:auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{font-size:21px;font-weight:800}.mark{background:linear-gradient(135deg,#5146e5,#0ea5e9);color:white;border-radius:12px;padding:9px;margin-right:8px}
+button{border:0;border-radius:11px;padding:11px 16px;background:var(--brand);color:white;font-weight:700;cursor:pointer}button.alt{background:#eef0ff;color:var(--brand)}
+.wrap{max-width:1050px;margin:26px auto;padding:0 18px}.hero,.panel,.card{background:white;border:1px solid var(--line);border-radius:20px;padding:23px;box-shadow:0 8px 28px #17203308}
+h1{font-size:clamp(27px,5vw,40px);margin:12px 0}.muted{color:var(--muted)}.stats,.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:13px;margin-top:18px}
+.stat{background:#f7f8fc;border:1px solid var(--line);border-radius:14px;padding:14px}.stat b{display:block;color:var(--brand);font-size:24px}
+.head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:27px 0 13px;flex-wrap:wrap}
+.card h3{margin:8px 0}.emoji{font-size:27px}.price{color:var(--brand);font-weight:800}
+input,textarea{width:100%;padding:12px;border:1px solid #d8deea;border-radius:10px;font:inherit;margin:6px 0 13px}label{font-weight:700;font-size:14px}
+.pill{display:inline-block;background:#eef0ff;color:var(--brand);padding:5px 10px;border-radius:18px;font-size:12px}
+table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:10px;border-bottom:1px solid var(--line);font-size:14px}
+.notice{margin-top:20px;padding:14px;background:#fff9e7;border:1px solid #f5e4ad;border-radius:12px;color:#79551b}
+.modal{position:fixed;inset:0;background:#10182899;display:grid;place-items:center;padding:16px}.modalbox{background:white;border-radius:18px;padding:22px;width:min(430px,100%)}.hide{display:none!important}
+footer{text-align:center;color:var(--muted);padding:28px}@media(max-width:560px){.wrap{margin:16px auto}.hero{padding:20px}}
+</style></head><body>
+<header><div class="nav"><div class="logo"><span class="mark">OS</span>Online Sheba</div><div><button class="alt" onclick="auth('login')">লগইন</button> <button onclick="auth('signup')">অ্যাকাউন্ট খুলুন</button></div></div></header>
+<main class="wrap">
+<section class="hero"><span class="pill">সহজ • দ্রুত • নির্ভরযোগ্য</span><h1>আপনার প্রয়োজনীয় সব অনলাইন সেবা, এক জায়গায়</h1>
+<p class="muted">সার্ভিস বেছে নিন, অর্ডারের তথ্য দিন এবং অর্ডারের অবস্থা দেখুন।</p>
+<div class="stats"><div class="stat"><b>৮</b>সার্ভিস</div><div class="stat"><b id="count">০</b>আপনার অর্ডার</div><div class="stat"><b>৳ ০</b>ডেমো ব্যালেন্স</div></div>
+<p><button onclick="document.querySelector('#services').scrollIntoView({behavior:'smooth'})">সার্ভিস দেখুন ↓</button></p></section>
+<div class="head" id="services"><div><h2>জনপ্রিয় সার্ভিস</h2><span class="muted">পছন্দের সার্ভিসে অর্ডার দিন</span></div><input id="search" style="max-width:250px" placeholder="সার্ভিস খুঁজুন..." oninput="render()"></div>
+<div class="grid" id="serviceGrid"></div>
+<section class="panel" style="margin-top:25px"><div class="head" style="margin-top:0"><h2>আমার অর্ডার</h2><button class="alt" onclick="auth('login')">অ্যাকাউন্টে প্রবেশ</button></div><div id="orders" class="muted">এখনো কোনো অর্ডার নেই।</div></section>
+<div class="notice"><b>ডেমো নোট:</b> এই সংস্করণে অর্ডার শুধু একই ব্রাউজারে পরীক্ষামূলকভাবে থাকে। বাস্তব গ্রাহক অ্যাকাউন্ট, নিরাপদ লগইন, ডেটাবেস, অ্যাডমিন প্যানেল ও অনলাইন পেমেন্ট যুক্ত করা বাকি। সরকারি সেবার ক্ষেত্রে কেবল বৈধ ও অনুমোদিত সহায়তা দেওয়া যাবে।</div>
+</main><footer>© <span id="year"></span> Online Sheba</footer>
+<div id="modal" class="modal hide"><div class="modalbox"><div class="head" style="margin:0"><h2 id="modalTitle">অর্ডার</h2><button class="alt" onclick="closeModal()">✕</button></div><div id="modalBody"></div></div></div>
+<script>
+const services=[['🧾','অনলাইন ফরম পূরণ','আবেদন বা সাধারণ অনলাইন ফরম পূরণে সহায়তা',100],['📄','ডকুমেন্ট টাইপিং','বাংলা/ইংরেজি টাইপিং ও ডকুমেন্ট সাজানো',80],['🖨️','CV ও আবেদনপত্র','CV, কভার লেটার ও আবেদনপত্র তৈরি',150],['🎓','শিক্ষা সংক্রান্ত আবেদন','অনুমোদিত শিক্ষা আবেদন প্রক্রিয়ায় সহায়তা',120],['🛠️','অনলাইন অ্যাকাউন্ট সহায়তা','বৈধ অ্যাকাউন্ট সেটআপ ও ব্যবহার সহায়তা',100],['🌐','ওয়েবসাইট/ডিজাইন','সাধারণ ওয়েবসাইট ও ডিজাইন কাজ',500],['📑','PDF ও ছবি সম্পাদনা','PDF সাজানো, ছবি রিসাইজ ও ফরম্যাটিং',100],['💬','অন্যান্য অনলাইন কাজ','আপনার প্রয়োজন লিখে অর্ডার দিন',100]];
+let orders=JSON.parse(localStorage.getItem('os_orders')||'[]');
+function render(){let q=document.getElementById('search').value.toLowerCase();document.getElementById('serviceGrid').innerHTML=services.filter(s=>(s[1]+s[2]).toLowerCase().includes(q)).map((s,i)=>`<article class="card"><div class="emoji">${s[0]}</div><h3>${s[1]}</h3><p class="muted">${s[2]}</p><div class="head" style="margin-bottom:0"><span class="price">শুরু ৳${s[3]}</span><button onclick="order(${services.indexOf(s)})">অর্ডার</button></div></article>`).join('');}
+function update(){document.getElementById('count').textContent=orders.length;document.getElementById('orders').innerHTML=orders.length?'<table><tr><th>অর্ডার</th><th>সার্ভিস</th><th>স্ট্যাটাস</th></tr>'+orders.map(o=>`<tr><td>#${o.id}</td><td>${o.service}</td><td><span class="pill">${o.status}</span></td></tr>`).join('')+'</table>':'এখনো কোনো অর্ডার নেই।';}
+function modal(title,body){document.getElementById('modalTitle').textContent=title;document.getElementById('modalBody').innerHTML=body;document.getElementById('modal').classList.remove('hide')}
+function closeModal(){document.getElementById('modal').classList.add('hide')}
+function order(i){let s=services[i];modal('অর্ডার দিন',`<form onsubmit="submitOrder(event,${i})"><label>আপনার নাম</label><input id="name" required><label>মোবাইল নম্বর</label><input id="phone" required placeholder="01XXXXXXXXX"><label>কাজের বিস্তারিত</label><textarea id="detail" rows="4" required></textarea><p><b>${s[1]}</b> · আনুমানিক ৳${s[3]} থেকে</p><button style="width:100%">অর্ডার জমা দিন</button></form>`)}
+function submitOrder(e,i){e.preventDefault();orders.unshift({id:Date.now().toString().slice(-7),service:services[i][1],status:'নতুন'});localStorage.setItem('os_orders',JSON.stringify(orders));update();closeModal();alert('ডেমো অর্ডার সংরক্ষিত হয়েছে।')}
+function auth(mode){modal(mode==='login'?'লগইন':'নতুন অ্যাকাউন্ট',`<form onsubmit="event.preventDefault();alert('এই সংস্করণে লগইন/রেজিস্ট্রেশন এখনো ডেমো।');closeModal()">${mode==='signup'?'<label>নাম</label><input required>':''}<label>ইমেইল বা মোবাইল</label><input required><label>পাসওয়ার্ড</label><input type="password" minlength="6" required><button style="width:100%">${mode==='login'?'লগইন করুন':'অ্যাকাউন্ট তৈরি করুন'}</button></form>`)}
+document.getElementById('year').textContent=new Date().getFullYear();render();update();
+</script></body></html>
